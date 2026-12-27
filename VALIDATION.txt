@@ -1,0 +1,2 @@
+PASS: 56 project objects/references, 10 app Swift sources, Info.plist, shared scheme, JSON, YAML, icon and read-only adapter static checks.
+LIMITATION: no Swift toolchain or Apple SDK present; no Swift compile, simulator or device tests were executed.

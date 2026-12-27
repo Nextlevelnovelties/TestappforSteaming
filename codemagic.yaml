@@ -1,0 +1,31 @@
+workflows:
+  ios-testflight:
+    name: Next Level Live Studio - signed TestFlight build
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: Next Level App Store Connect
+    environment:
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.nextlevelnovelties.livestudio
+      vars:
+        XCODE_PROJECT: NextLevelLiveStudio.xcodeproj
+        XCODE_SCHEME: NextLevelLiveStudio
+    scripts:
+      - name: Verify Xcode
+        script: xcodebuild -version
+      - name: Resolve Swift packages
+        script: xcodebuild -resolvePackageDependencies -project "$XCODE_PROJECT" -scheme "$XCODE_SCHEME"
+      - name: Apply Apple signing profile
+        script: xcode-project use-profiles
+      - name: Build signed IPA
+        script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
